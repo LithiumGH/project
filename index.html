@@ -3,615 +3,871 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AWESOME SAUCE — The Official Broadcast Ad</title>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Bebas+Neue&family=Permanent+Marker&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<title>AWESOME SAUCE — Fresh. Bold. Broadcast.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Mono:wght@400;500&family=Righteous&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --red:    #FF1E1E;
-    --yellow: #FFE600;
-    --orange: #FF6B00;
-    --cream:  #FFF8E7;
-    --dark:   #0A0000;
-    --brown:  #2B0A00;
-  }
+:root {
+  --forest:  #0B1E0E;
+  --deep:    #122718;
+  --mid:     #1C5C2E;
+  --fresh:   #2E9E52;
+  --lime:    #8FE63A;
+  --mint:    #C4F5D5;
+  --cream:   #F2EEE3;
+  --gold:    #C9A84C;
+  --white:   #FAFFF8;
+}
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 
-  html { scroll-behavior: smooth; }
+body {
+  background: var(--forest);
+  color: var(--cream);
+  font-family: 'DM Mono', monospace;
+  overflow-x: hidden;
+  cursor: default;
+}
 
-  body {
-    background: var(--dark);
-    color: var(--cream);
-    font-family: 'Share Tech Mono', monospace;
-    overflow-x: hidden;
-    cursor: crosshair;
-  }
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(46,158,82,.07) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(143,230,58,.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
 
-  /* ── SCANLINES overlay ── */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      rgba(0,0,0,.18) 2px,
-      rgba(0,0,0,.18) 4px
-    );
-    pointer-events: none;
-    z-index: 9999;
-    mix-blend-mode: multiply;
-  }
+/* TICKER */
+.ticker {
+  background: var(--lime);
+  color: var(--forest);
+  font-family: 'Righteous', sans-serif;
+  font-size: .85rem;
+  letter-spacing: .2em;
+  padding: 7px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+.ticker-inner {
+  display: inline-block;
+  animation: tick 30s linear infinite;
+}
+@keyframes tick {
+  from { transform: translateX(100vw); }
+  to   { transform: translateX(-100%); }
+}
 
-  /* ── NOISE grain ── */
-  body::after {
-    content: '';
-    position: fixed;
-    inset: -200%;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
-    background-size: 160px;
-    opacity: .55;
-    pointer-events: none;
-    z-index: 9998;
-    animation: noiseShift 0.08s steps(1) infinite;
-  }
-  @keyframes noiseShift {
-    0%   { transform: translate(0,0); }
-    25%  { transform: translate(-3%,-3%); }
-    50%  { transform: translate(3%, 1%); }
-    75%  { transform: translate(-1%, 3%); }
-    100% { transform: translate(2%,-1%); }
-  }
+/* NAV */
+nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.6rem 3rem;
+  border-bottom: 1px solid rgba(143,230,58,.15);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: .35em;
+  color: var(--lime);
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--mint);
+  text-decoration: none;
+  font-size: .7rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  transition: color .2s;
+  opacity: .7;
+}
+.nav-links a:hover { color: var(--lime); opacity: 1; }
 
-  /* ── BROADCAST TICKER ── */
-  .ticker-bar {
-    background: var(--red);
-    color: #fff;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.1rem;
-    letter-spacing: .12em;
-    padding: 6px 0;
-    overflow: hidden;
-    white-space: nowrap;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-  .ticker-inner {
-    display: inline-block;
-    animation: ticker 22s linear infinite;
-  }
-  @keyframes ticker {
-    from { transform: translateX(100vw); }
-    to   { transform: translateX(-100%); }
-  }
+/* HERO */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 80px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 5rem 3rem 5rem 5rem;
+  overflow: hidden;
+  z-index: 1;
+}
 
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    position: relative;
-    background:
-      radial-gradient(ellipse 70% 60% at 50% 50%, #3d0000 0%, var(--dark) 100%);
-    overflow: hidden;
-    padding: 3rem 1.5rem;
-    text-align: center;
-  }
+.hero-rings {
+  position: absolute;
+  right: -5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 620px;
+  height: 620px;
+  pointer-events: none;
+}
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(143,230,58,.18);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: ringPulse 6s ease-in-out infinite;
+}
+.ring:nth-child(1) { width: 220px; height: 220px; animation-delay: 0s; }
+.ring:nth-child(2) { width: 360px; height: 360px; animation-delay: .8s; border-color: rgba(143,230,58,.1); }
+.ring:nth-child(3) { width: 500px; height: 500px; animation-delay: 1.6s; border-color: rgba(143,230,58,.05); }
+.ring:nth-child(4) { width: 620px; height: 620px; animation-delay: 2.4s; border-color: rgba(143,230,58,.03); }
+@keyframes ringPulse {
+  0%,100% { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+  50%      { transform: translate(-50%,-50%) scale(1.04); opacity: .6; }
+}
 
-  /* rotating starburst */
-  .starburst {
-    position: absolute;
-    width: 680px;
-    height: 680px;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    opacity: .13;
-    animation: spinBurst 18s linear infinite;
-  }
-  .starburst path {
-    fill: var(--yellow);
-  }
-  @keyframes spinBurst {
-    to { transform: translate(-50%, -50%) rotate(360deg); }
-  }
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: .7rem;
+  letter-spacing: .3em;
+  color: var(--lime);
+  text-transform: uppercase;
+  margin-bottom: 1.8rem;
+  opacity: 0;
+  animation: fadeUp .7s .2s forwards;
+}
+.eyebrow-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+  animation: dotBlink 1.4s step-end infinite;
+}
+@keyframes dotBlink { 50% { opacity: 0; } }
 
-  .broadcast-tag {
-    display: inline-block;
-    background: var(--red);
-    color: #fff;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: .85rem;
-    letter-spacing: .3em;
-    padding: 4px 14px;
-    margin-bottom: 1.4rem;
-    animation: blink 1.1s step-end infinite;
-  }
-  @keyframes blink {
-    50% { opacity: 0; }
-  }
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(4.5rem, 10vw, 8.5rem);
+  font-weight: 700;
+  line-height: .9;
+  color: var(--white);
+  margin-bottom: 1rem;
+  opacity: 0;
+  animation: fadeUp .8s .35s forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--lime);
+  display: block;
+}
 
-  .hero-title {
-    font-family: 'Black Han Sans', sans-serif;
-    font-size: clamp(5rem, 18vw, 13rem);
-    line-height: .88;
-    color: var(--yellow);
-    text-shadow:
-      6px 6px 0 var(--orange),
-      12px 12px 0 var(--red),
-      0 0 60px rgba(255,230,0,.4);
-    animation: titleWobble 4s ease-in-out infinite;
-    position: relative;
-    z-index: 1;
-  }
-  @keyframes titleWobble {
-    0%,100% { transform: rotate(-1.5deg) skewX(-1deg); }
-    50%      { transform: rotate(1.5deg)  skewX(1deg);  }
-  }
+.hero-desc {
+  font-size: .82rem;
+  line-height: 2;
+  color: rgba(196,245,213,.7);
+  max-width: 420px;
+  margin-bottom: 2.8rem;
+  opacity: 0;
+  animation: fadeUp .8s .5s forwards;
+}
 
-  .hero-sub {
-    font-family: 'Permanent Marker', cursive;
-    font-size: clamp(1.1rem, 3.5vw, 2rem);
-    color: var(--orange);
-    margin-top: .8rem;
-    letter-spacing: .06em;
-    position: relative;
-    z-index: 1;
-    animation: subPulse 2.6s ease-in-out infinite;
-  }
-  @keyframes subPulse {
-    0%,100% { opacity: 1; transform: scale(1); }
-    50%      { opacity: .8; transform: scale(1.03); }
-  }
+.hero-actions {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  opacity: 0;
+  animation: fadeUp .8s .65s forwards;
+}
+.btn-primary {
+  font-family: 'Righteous', sans-serif;
+  font-size: .9rem;
+  letter-spacing: .18em;
+  background: var(--lime);
+  color: var(--forest);
+  border: none;
+  padding: .85em 2.4em;
+  cursor: pointer;
+  text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  transition: filter .2s, transform .15s;
+  display: inline-block;
+}
+.btn-primary:hover { filter: brightness(1.1); transform: translateY(-2px); }
+.btn-ghost {
+  font-family: 'DM Mono', monospace;
+  font-size: .72rem;
+  letter-spacing: .18em;
+  color: var(--mint);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(196,245,213,.35);
+  padding-bottom: 2px;
+  opacity: .8;
+  transition: opacity .2s;
+}
+.btn-ghost:hover { opacity: 1; }
 
-  .hero-bottle {
-    font-size: clamp(6rem, 20vw, 14rem);
-    line-height: 1;
-    margin: 1.5rem 0;
-    position: relative;
-    z-index: 1;
-    filter: drop-shadow(0 0 40px rgba(255,110,0,.7));
-    animation: bottleBob 2s ease-in-out infinite;
-  }
-  @keyframes bottleBob {
-    0%,100% { transform: translateY(0) rotate(-5deg); }
-    50%      { transform: translateY(-18px) rotate(5deg); }
-  }
+.hero-right {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.bottle-wrap {
+  position: relative;
+  text-align: center;
+  opacity: 0;
+  animation: fadeUp 1s .4s forwards;
+}
+.bottle-emoji {
+  font-size: clamp(8rem, 18vw, 14rem);
+  line-height: 1;
+  filter: drop-shadow(0 0 60px rgba(143,230,58,.3)) drop-shadow(0 30px 40px rgba(0,0,0,.5));
+  animation: bottleFloat 5s ease-in-out infinite;
+  display: block;
+}
+@keyframes bottleFloat {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-22px) rotate(3deg); }
+}
+.bottle-badge {
+  position: absolute;
+  top: -10px;
+  right: -20px;
+  background: var(--gold);
+  color: var(--forest);
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: .75rem;
+  letter-spacing: .1em;
+  padding: .5em .9em;
+  transform: rotate(12deg);
+  box-shadow: 0 4px 20px rgba(0,0,0,.3);
+}
+.bottle-stats {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--lime);
+  line-height: 1;
+}
+.stat-label {
+  font-size: .62rem;
+  letter-spacing: .2em;
+  color: rgba(196,245,213,.5);
+  text-transform: uppercase;
+  margin-top: .2rem;
+}
 
-  .hero-cta {
-    margin-top: 2.5rem;
-    position: relative;
-    z-index: 1;
-  }
-  .btn-main {
-    display: inline-block;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.8rem;
-    letter-spacing: .18em;
-    background: var(--yellow);
-    color: var(--dark);
-    border: 4px solid var(--dark);
-    padding: .55em 2.2em;
-    box-shadow: 6px 6px 0 var(--red), 12px 12px 0 var(--orange);
-    cursor: pointer;
-    text-decoration: none;
-    transition: transform .1s, box-shadow .1s;
-    position: relative;
-  }
-  .btn-main:hover {
-    transform: translate(-4px, -4px);
-    box-shadow: 10px 10px 0 var(--red), 20px 20px 0 var(--orange);
-  }
-  .btn-main:active {
-    transform: translate(4px, 4px);
-    box-shadow: 2px 2px 0 var(--red);
-  }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 
-  /* ── FEATURES BAND ── */
-  .features {
-    background: var(--yellow);
-    color: var(--dark);
-    padding: 3.5rem 2rem;
-    position: relative;
-    overflow: hidden;
-  }
-  .features::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(
-      -45deg,
-      transparent 0, transparent 18px,
-      rgba(0,0,0,.06) 18px, rgba(0,0,0,.06) 20px
-    );
-  }
-  .features-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 2rem;
-    max-width: 1100px;
-    margin: 0 auto;
-    position: relative;
-  }
-  .feature-card {
-    background: var(--dark);
-    color: var(--cream);
-    padding: 2rem 1.5rem;
-    border: 3px solid var(--red);
-    position: relative;
-    transform: rotate(var(--rot, -1deg));
-    transition: transform .2s;
-  }
-  .feature-card:nth-child(2) { --rot: 1.2deg; }
-  .feature-card:nth-child(3) { --rot: -0.5deg; }
-  .feature-card:nth-child(4) { --rot: 1.8deg; }
-  .feature-card:hover { transform: rotate(0deg) scale(1.04); z-index: 2; }
-  .feature-icon { font-size: 3rem; margin-bottom: .6rem; }
-  .feature-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.6rem;
-    color: var(--yellow);
-    letter-spacing: .1em;
-    margin-bottom: .4rem;
-  }
-  .feature-desc { font-size: .82rem; line-height: 1.6; color: #ddd; }
+/* MARQUEE DIVIDER */
+.marquee-divider {
+  border-top: 1px solid rgba(143,230,58,.15);
+  border-bottom: 1px solid rgba(143,230,58,.15);
+  background: var(--deep);
+  padding: 1rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  z-index: 1;
+}
+.marquee-track {
+  display: inline-block;
+  animation: tick 20s linear infinite;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1rem;
+  letter-spacing: .15em;
+  color: rgba(143,230,58,.4);
+}
+.marquee-track span { color: rgba(143,230,58,.2); margin: 0 1.5rem; }
 
-  /* ── TESTIMONIAL STRIP ── */
-  .testimonials {
-    background: var(--brown);
-    padding: 4rem 2rem;
-    overflow: hidden;
-  }
-  .testi-label {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1rem;
-    letter-spacing: .4em;
-    color: var(--red);
-    text-align: center;
-    margin-bottom: 2.5rem;
-  }
-  .testi-track {
-    display: flex;
-    gap: 2rem;
-    animation: scrollTesti 28s linear infinite;
-    width: max-content;
-  }
-  .testi-track:hover { animation-play-state: paused; }
-  @keyframes scrollTesti {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
-  }
-  .testi-card {
-    background: var(--cream);
-    color: var(--dark);
-    padding: 1.6rem 2rem;
-    width: 300px;
-    flex-shrink: 0;
-    border-left: 6px solid var(--red);
-    font-size: .88rem;
-    line-height: 1.6;
-    position: relative;
-  }
-  .testi-card::before {
-    content: '"';
-    font-family: 'Black Han Sans', sans-serif;
-    font-size: 5rem;
-    color: var(--red);
-    line-height: 1;
-    position: absolute;
-    top: -10px;
-    left: 10px;
-    opacity: .25;
-  }
-  .testi-name {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1rem;
-    letter-spacing: .15em;
-    margin-top: .8rem;
-    color: var(--orange);
-  }
+/* FEATURES */
+.features {
+  position: relative;
+  z-index: 1;
+  padding: 7rem 5rem;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 6rem;
+  align-items: start;
+}
+.features-tag {
+  font-size: .68rem;
+  letter-spacing: .35em;
+  color: var(--lime);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.features-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--white);
+}
+.features-heading em { font-style: italic; color: var(--lime); }
+.features-body {
+  font-size: .78rem;
+  line-height: 2;
+  color: rgba(196,245,213,.6);
+  margin-top: 1.5rem;
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5px;
+  background: rgba(143,230,58,.08);
+  border: 1px solid rgba(143,230,58,.08);
+}
+.feat {
+  background: var(--forest);
+  padding: 2.5rem 2rem;
+  transition: background .3s;
+  position: relative;
+  overflow: hidden;
+}
+.feat::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--lime);
+  transition: width .4s ease;
+}
+.feat:hover::after { width: 100%; }
+.feat:hover { background: rgba(28,92,46,.3); }
+.feat-icon { font-size: 2rem; margin-bottom: 1.2rem; display: block; }
+.feat-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--mint);
+  margin-bottom: .5rem;
+}
+.feat-text { font-size: .73rem; line-height: 1.85; color: rgba(196,245,213,.5); }
 
-  /* ── FLAVORS WHEEL ── */
-  .flavors {
-    padding: 5rem 2rem;
-    text-align: center;
-    background: radial-gradient(ellipse 80% 80% at 50% 50%, #1a0500 0%, var(--dark) 100%);
-  }
-  .section-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(2.5rem, 8vw, 5.5rem);
-    letter-spacing: .1em;
-    color: var(--cream);
-    text-shadow: 4px 4px 0 var(--red);
-    margin-bottom: .3rem;
-  }
-  .section-sub {
-    font-size: .82rem;
-    color: #888;
-    letter-spacing: .25em;
-    margin-bottom: 3rem;
-    text-transform: uppercase;
-  }
-  .flavor-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.2rem;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-  .flavor-pill {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.1rem;
-    letter-spacing: .14em;
-    padding: .55em 1.8em;
-    border: 2px solid currentColor;
-    cursor: pointer;
-    transition: all .2s;
-    position: relative;
-    overflow: hidden;
-  }
-  .flavor-pill::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: currentColor;
-    transform: translateY(100%);
-    transition: transform .25s;
-    z-index: 0;
-  }
-  .flavor-pill:hover::before { transform: translateY(0); }
-  .flavor-pill span { position: relative; z-index: 1; }
-  .flavor-pill:hover span { color: var(--dark); }
-  .fp1 { color: var(--red);    }
-  .fp2 { color: var(--yellow); }
-  .fp3 { color: var(--orange); }
-  .fp4 { color: #ff88aa; }
-  .fp5 { color: #88ffcc; }
-  .fp6 { color: #aad4ff; }
-  .fp7 { color: #ffcc55; }
-  .fp8 { color: #ff6655; }
+/* TESTIMONIALS */
+.testimonials {
+  position: relative;
+  z-index: 1;
+  padding: 6rem 0;
+  background: var(--deep);
+  overflow: hidden;
+}
+.testi-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  padding: 0 2rem;
+}
+.section-eyebrow {
+  font-size: .68rem;
+  letter-spacing: .35em;
+  color: var(--lime);
+  text-transform: uppercase;
+  margin-bottom: .8rem;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 600;
+  color: var(--white);
+}
+.testi-scroll {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0 3rem;
+  animation: scrollLeft 32s linear infinite;
+  width: max-content;
+}
+.testi-scroll:hover { animation-play-state: paused; }
+@keyframes scrollLeft {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.testi-card {
+  flex-shrink: 0;
+  width: 340px;
+  padding: 2.5rem;
+  background: rgba(143,230,58,.04);
+  border: 1px solid rgba(143,230,58,.12);
+  position: relative;
+}
+.quote-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 6rem;
+  line-height: .8;
+  color: rgba(143,230,58,.12);
+  position: absolute;
+  top: 1rem;
+  left: 1.5rem;
+  pointer-events: none;
+}
+.testi-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--mint);
+  margin-top: 1.5rem;
+  position: relative;
+}
+.testi-by {
+  font-size: .65rem;
+  letter-spacing: .2em;
+  color: rgba(143,230,58,.5);
+  text-transform: uppercase;
+  margin-top: 1.5rem;
+}
+.testi-stars { color: var(--lime); font-size: .8rem; margin-top: .5rem; }
 
-  /* ── CLOSING BLAST ── */
-  .closing {
-    padding: 6rem 2rem 5rem;
-    text-align: center;
-    background: var(--red);
-    position: relative;
-    overflow: hidden;
-  }
-  .closing::before {
-    content: 'AWESOME SAUCE';
-    position: absolute;
-    font-family: 'Black Han Sans', sans-serif;
-    font-size: clamp(5rem, 20vw, 18rem);
-    color: rgba(0,0,0,.08);
-    white-space: nowrap;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-    letter-spacing: .05em;
-  }
-  .closing-title {
-    font-family: 'Black Han Sans', sans-serif;
-    font-size: clamp(2rem, 8vw, 5.5rem);
-    line-height: 1;
-    color: var(--yellow);
-    text-shadow: 4px 4px 0 var(--dark);
-    margin-bottom: 1.2rem;
-    position: relative;
-    z-index: 1;
-  }
-  .closing-text {
-    font-size: 1rem;
-    line-height: 1.8;
-    max-width: 600px;
-    margin: 0 auto 2.5rem;
-    color: rgba(255,255,255,.9);
-    position: relative;
-    z-index: 1;
-  }
-  .btn-secondary {
-    display: inline-block;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.5rem;
-    letter-spacing: .18em;
-    background: var(--dark);
-    color: var(--yellow);
-    border: 3px solid var(--yellow);
-    padding: .55em 2.5em;
-    text-decoration: none;
-    box-shadow: 5px 5px 0 var(--yellow);
-    transition: all .15s;
-    cursor: pointer;
-    position: relative;
-    z-index: 1;
-  }
-  .btn-secondary:hover {
-    transform: translate(-3px,-3px);
-    box-shadow: 8px 8px 0 var(--yellow);
-  }
+/* FLAVORS */
+.flavors {
+  position: relative;
+  z-index: 1;
+  padding: 7rem 5rem;
+  background: linear-gradient(180deg, var(--forest) 0%, var(--deep) 100%);
+}
+.flavors-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+.flavors-list {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: rgba(143,230,58,.08);
+}
+.flavor-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.3rem 1.8rem;
+  background: var(--forest);
+  cursor: pointer;
+  transition: background .25s, padding-left .25s;
+  gap: 1rem;
+}
+.flavor-row:hover, .flavor-row.active {
+  background: rgba(28,92,46,.5);
+  padding-left: 2.5rem;
+}
+.flavor-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+}
+.flavor-heat { display: flex; gap: 3px; }
+.heat-pip {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(143,230,58,.2);
+}
+.heat-pip.on { background: var(--lime); }
 
-  /* ── FOOTER ── */
-  footer {
-    background: #000;
-    padding: 1.5rem;
-    text-align: center;
-    font-size: .7rem;
-    color: #444;
-    letter-spacing: .2em;
-    text-transform: uppercase;
-  }
-  footer span { color: var(--red); }
+.flavors-right { display: flex; flex-direction: column; gap: 2rem; }
+.flavor-showcase {
+  background: rgba(143,230,58,.04);
+  border: 1px solid rgba(143,230,58,.12);
+  padding: 3rem;
+  text-align: center;
+}
+.showcase-emoji { font-size: 5rem; margin-bottom: 1.2rem; display: block; }
+.showcase-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: .6rem;
+}
+.showcase-desc { font-size: .75rem; line-height: 1.9; color: rgba(196,245,213,.55); }
 
-  /* ── GLITCH on hero load ── */
-  @keyframes glitchIn {
-    0%   { clip-path: inset(80% 0 0 0);   transform: translate(-6px, 0); }
-    10%  { clip-path: inset(10% 0 70% 0); transform: translate(6px, 0);  }
-    20%  { clip-path: inset(50% 0 30% 0); transform: translate(-4px,0);  }
-    30%  { clip-path: inset(0 0 80% 0);   transform: translate(0,0);      }
-    40%  { clip-path: inset(0);           transform: translate(0,0);      }
-    100% { clip-path: inset(0);           transform: translate(0,0);      }
-  }
-  .hero-title {
-    animation: glitchIn .6s steps(1) forwards, titleWobble 4s .7s ease-in-out infinite;
-  }
+/* BROADCAST */
+.broadcast {
+  position: relative;
+  z-index: 1;
+  margin: 0 5rem 7rem;
+  background: var(--mid);
+  border: 1px solid rgba(143,230,58,.2);
+  padding: 5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  overflow: hidden;
+}
+.broadcast::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0, transparent 60px,
+    rgba(143,230,58,.02) 60px, rgba(143,230,58,.02) 61px
+  );
+  pointer-events: none;
+}
+.bc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .68rem;
+  letter-spacing: .3em;
+  color: var(--lime);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.live-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+  animation: dotBlink 1s step-end infinite;
+}
+.bc-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+}
+.bc-title em { font-style: italic; color: var(--lime); }
+.bc-body { font-size: .76rem; line-height: 2; color: rgba(196,245,213,.6); margin-bottom: 2.5rem; }
+.bc-disclaimer {
+  font-size: .6rem;
+  color: rgba(196,245,213,.25);
+  letter-spacing: .05em;
+  line-height: 1.6;
+  margin-top: 1.5rem;
+}
+.bc-channels { display: flex; flex-wrap: wrap; gap: .8rem; }
+.channel-badge {
+  font-family: 'Righteous', sans-serif;
+  font-size: .85rem;
+  letter-spacing: .12em;
+  border: 1px solid rgba(143,230,58,.25);
+  color: var(--lime);
+  padding: .4em 1.2em;
+  transition: background .2s, color .2s;
+  cursor: default;
+}
+.channel-badge:hover { background: var(--lime); color: var(--forest); }
+
+/* CLOSING */
+.closing {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 8rem 3rem 6rem;
+  background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(28,92,46,.35) 0%, var(--forest) 100%);
+  overflow: hidden;
+}
+.closing-bg-text {
+  position: absolute;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(6rem, 18vw, 16rem);
+  font-weight: 700;
+  color: rgba(143,230,58,.04);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.closing-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 700;
+  line-height: .95;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+.closing-title em { font-style: italic; color: var(--lime); }
+.closing-sub {
+  font-size: .78rem;
+  line-height: 2;
+  color: rgba(196,245,213,.55);
+  max-width: 520px;
+  margin: 0 auto 3rem;
+  position: relative;
+}
+.btn-closing {
+  font-family: 'Righteous', sans-serif;
+  font-size: 1rem;
+  letter-spacing: .2em;
+  background: transparent;
+  color: var(--lime);
+  border: 1px solid var(--lime);
+  padding: .9em 3em;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background .25s, color .25s;
+}
+.btn-closing:hover { background: var(--lime); color: var(--forest); }
+
+/* FOOTER */
+footer {
+  background: #050e07;
+  border-top: 1px solid rgba(143,230,58,.08);
+  padding: 2.5rem 5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: .62rem;
+  letter-spacing: .2em;
+  color: rgba(196,245,213,.2);
+  text-transform: uppercase;
+}
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: .9rem;
+  font-weight: 600;
+  color: rgba(143,230,58,.4);
+  letter-spacing: .3em;
+}
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 3rem 1.5rem; text-align: center; }
+  .hero-desc { margin: 0 auto 2rem; }
+  .hero-actions { justify-content: center; }
+  .hero-rings { display: none; }
+  nav { padding: 1.2rem 1.5rem; }
+  .nav-links { display: none; }
+  .features { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 3rem; }
+  .features-grid { grid-template-columns: 1fr; }
+  .flavors { padding: 4rem 1.5rem; }
+  .flavors-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .broadcast { margin: 0 1.5rem 4rem; padding: 2.5rem; grid-template-columns: 1fr; gap: 2.5rem; }
+  footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem; }
+}
 </style>
 </head>
 <body>
 
-<!-- TICKER -->
-<div class="ticker-bar" aria-hidden="true">
+<div class="ticker" aria-hidden="true">
   <span class="ticker-inner">
-    🔴 ON AIR &nbsp;★&nbsp; AWESOME SAUCE — THE HOTTEST THING ON TV &nbsp;★&nbsp; ORDER NOW: 1-800-AWE-SAUCE &nbsp;★&nbsp; LIMITED SUPPLY — ACT FAST &nbsp;★&nbsp; AS SEEN ON CHANNEL 7, 9, 11, AND 99 &nbsp;★&nbsp; 🔴 ON AIR &nbsp;★&nbsp; AWESOME SAUCE — THE HOTTEST THING ON TV &nbsp;★&nbsp; ORDER NOW: 1-800-AWE-SAUCE &nbsp;★&nbsp; LIMITED SUPPLY — ACT FAST &nbsp;★&nbsp; AS SEEN ON CHANNEL 7, 9, 11, AND 99 &nbsp;★&nbsp;
+    🌿 NOW BROADCASTING &nbsp;·&nbsp; AWESOME SAUCE — Fresh from the garden, chaos in a bottle &nbsp;·&nbsp; CALL 1-800-AWE-SAUCE &nbsp;·&nbsp; AS SEEN ON CH. 4, 7, 11 &amp; THE COOKING NETWORK &nbsp;·&nbsp; LIMITED HARVEST BATCH AVAILABLE &nbsp;·&nbsp; 🌿 NOW BROADCASTING &nbsp;·&nbsp; AWESOME SAUCE — Fresh from the garden, chaos in a bottle &nbsp;·&nbsp; CALL 1-800-AWE-SAUCE &nbsp;·&nbsp; AS SEEN ON CH. 4, 7, 11 &amp; THE COOKING NETWORK &nbsp;·&nbsp; LIMITED HARVEST BATCH AVAILABLE &nbsp;·&nbsp;
   </span>
 </div>
 
-<!-- HERO -->
+<nav>
+  <div class="nav-logo">Awesome Sauce</div>
+  <ul class="nav-links">
+    <li><a href="#features">Story</a></li>
+    <li><a href="#flavors">Flavors</a></li>
+    <li><a href="#broadcast">On Air</a></li>
+    <li><a href="#order">Order</a></li>
+  </ul>
+</nav>
+
 <section class="hero">
-
-  <!-- SVG starburst -->
-  <svg class="starburst" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M100,5 L104,94 L130,10 L110,97 L155,22 L114,101 L175,44 L118,107 L190,72 L121,113 L195,100 L121,113 L190,128 L118,120 L175,156 L114,126 L155,178 L110,130 L130,190 L104,133 L100,195 L96,133 L70,190 L90,130 L45,178 L86,126 L25,156 L82,120 L10,128 L79,113 L5,100 L79,113 L10,72 L82,107 L25,44 L86,101 L45,22 L90,97 L70,10 L96,94 Z"/>
-  </svg>
-
-  <div>
-    <div class="broadcast-tag">📺 LIVE BROADCAST AD</div>
-    <h1 class="hero-title">AWESOME<br>SAUCE</h1>
-    <div class="hero-bottle">🍶</div>
-    <p class="hero-sub">The sauce that broke television.</p>
-    <div class="hero-cta">
-      <a href="#flavors" class="btn-main">TASTE THE LEGEND</a>
+  <div class="hero-rings" aria-hidden="true">
+    <div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  </div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-dot"></div>
+      Live Broadcast · Season 7 · Episode 42
+    </div>
+    <h1 class="hero-title">Awesome<br><em>Sauce.</em></h1>
+    <p class="hero-desc">
+      Born in a garden, raised on television. The sauce that made chefs weep,
+      hosts ad-lib, and audiences order immediately. Bottled courage, delivered to your door.
+    </p>
+    <div class="hero-actions">
+      <a href="#order" class="btn-primary">Order Now</a>
+      <a href="#flavors" class="btn-ghost">Explore Flavors →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="bottle-wrap">
+      <span class="bottle-emoji">🍶</span>
+      <div class="bottle-badge">★ Award<br>Winner</div>
+      <div class="bottle-stats">
+        <div class="stat"><div class="stat-num">7×</div><div class="stat-label">Best Sauce</div></div>
+        <div class="stat"><div class="stat-num">8</div><div class="stat-label">Flavors</div></div>
+        <div class="stat"><div class="stat-num">2M+</div><div class="stat-label">Bottles Sold</div></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- FEATURES -->
-<section class="features">
+<div class="marquee-divider" aria-hidden="true">
+  <span class="marquee-track">
+    Fresh Ingredients <span>·</span> Small Batch <span>·</span> Broadcast Famous <span>·</span> Garden to Bottle <span>·</span> Award Winning <span>·</span> Chef Approved <span>·</span> Wildly Delicious <span>·</span> Broadcast Famous <span>·</span> Fresh Ingredients <span>·</span> Small Batch <span>·</span> Broadcast Famous <span>·</span> Garden to Bottle <span>·</span> Award Winning <span>·</span> Chef Approved <span>·</span> Wildly Delicious <span>·</span> Broadcast Famous <span>·</span>
+  </span>
+</div>
+
+<section class="features" id="features">
+  <div class="features-intro">
+    <div class="features-tag">The Awesome Sauce Story</div>
+    <h2 class="features-heading">Made with<br><em>actual</em><br>intention.</h2>
+    <p class="features-body">
+      Every bottle starts with hand-selected ingredients, a stubborn refusal to cut corners,
+      and a mild obsession with flavor that borders on concerning.
+      The result? Something worth broadcasting about.
+    </p>
+  </div>
   <div class="features-grid">
-    <div class="feature-card">
-      <div class="feature-icon">🌶️</div>
-      <div class="feature-title">Volcano Heat</div>
-      <p class="feature-desc">Made from peppers that haven't cooled since the Cretaceous. Your taste buds will file a complaint. Ignore them.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">🏆</div>
-      <div class="feature-title">7× Award Winner</div>
-      <p class="feature-desc">Best Sauce, Spiciest Sauce, Most Dangerous Sauce, and four other awards we're not legally allowed to name.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">🔬</div>
-      <div class="feature-title">Lab Certified</div>
-      <p class="feature-desc">Our scientists wept. Then they wept from the spice. Then they quit. The remaining scientist says it's fine.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">📺</div>
-      <div class="feature-title">Broadcast Famous</div>
-      <p class="feature-desc">Seen on morning shows, late-night TV, and a congressional hearing we'd rather not discuss. Iconic.</p>
-    </div>
+    <div class="feat"><span class="feat-icon">🌱</span><div class="feat-title">Garden-Fresh Sourcing</div><p class="feat-text">Every ingredient traced back to soil we can name. No mystery produce. No warehouse mystery.</p></div>
+    <div class="feat"><span class="feat-icon">🧪</span><div class="feat-title">Small-Batch Craft</div><p class="feat-text">Each batch is 300 bottles or fewer. Our head saucier knows your bottle personally. Not really, but almost.</p></div>
+    <div class="feat"><span class="feat-icon">📺</span><div class="feat-title">Broadcast Royalty</div><p class="feat-text">Featured on seven national programs, one regional infomercial that got out of hand, and a morning show we loved.</p></div>
+    <div class="feat"><span class="feat-icon">🏆</span><div class="feat-title">Awarded, Loudly</div><p class="feat-text">Seven industry accolades. We keep the trophies in the kitchen where they get appropriately splattered.</p></div>
   </div>
 </section>
 
-<!-- TESTIMONIALS -->
 <section class="testimonials">
-  <p class="testi-label">★ Real People. Real Reactions. Real Tears. ★</p>
-  <div class="testi-track" id="testiTrack">
-    <!-- set 1 -->
-    <div class="testi-card"><p>"I put it on everything. My cereal, my car, my mortgage documents. Life has never been more delicious."</p><div class="testi-name">— DAVE T., OHIO</div></div>
-    <div class="testi-card"><p>"My dog smelled the bottle and looked at me with pure respect. Best $12 I ever spent."</p><div class="testi-name">— JANELLE K., TEXAS</div></div>
-    <div class="testi-card"><p>"I finally understand what chefs mean by 'balance.' Awesome Sauce IS the balance. It IS the food pyramid."</p><div class="testi-name">— MIKE R., NEVADA</div></div>
-    <div class="testi-card"><p>"Called my mom after the first bite. We don't talk much. We talked for two hours. Sauce heals."</p><div class="testi-name">— SAM L., GEORGIA</div></div>
-    <div class="testi-card"><p>"Brought a bottle to my office potluck. I now run the office."</p><div class="testi-name">— PRIYA N., CALIFORNIA</div></div>
-    <div class="testi-card"><p>"Three Michelin stars. All for the bottle of Awesome Sauce on my kitchen counter."</p><div class="testi-name">— CHEF JEAN-MARC, FRANCE</div></div>
-    <!-- set 2 (duplicate for seamless loop) -->
-    <div class="testi-card"><p>"I put it on everything. My cereal, my car, my mortgage documents. Life has never been more delicious."</p><div class="testi-name">— DAVE T., OHIO</div></div>
-    <div class="testi-card"><p>"My dog smelled the bottle and looked at me with pure respect. Best $12 I ever spent."</p><div class="testi-name">— JANELLE K., TEXAS</div></div>
-    <div class="testi-card"><p>"I finally understand what chefs mean by 'balance.' Awesome Sauce IS the balance. It IS the food pyramid."</p><div class="testi-name">— MIKE R., NEVADA</div></div>
-    <div class="testi-card"><p>"Called my mom after the first bite. We don't talk much. We talked for two hours. Sauce heals."</p><div class="testi-name">— SAM L., GEORGIA</div></div>
-    <div class="testi-card"><p>"Brought a bottle to my office potluck. I now run the office."</p><div class="testi-name">— PRIYA N., CALIFORNIA</div></div>
-    <div class="testi-card"><p>"Three Michelin stars. All for the bottle of Awesome Sauce on my kitchen counter."</p><div class="testi-name">— CHEF JEAN-MARC, FRANCE</div></div>
+  <div class="testi-header">
+    <div class="section-eyebrow">What the People Say</div>
+    <h2 class="section-title">Unsolicited praise,<br><em style="font-style:italic;color:var(--lime)">graciously accepted.</em></h2>
+  </div>
+  <div class="testi-scroll">
+    <div class="testi-card"><div class="quote-mark">"</div><p class="testi-text">I put it on everything. My cereal, my car, my mortgage paperwork. Life is genuinely more flavorful now.</p><div class="testi-by">— Dave T., Columbus, OH</div><div class="testi-stars">★★★★★</div></div>
+    <div class="testi-card"><div class="quote-mark">"</div><p class="testi-text">My dog smelled the open bottle and sat down with full eye contact. That's respect. That's Awesome Sauce.</p><div class="testi-by">— Janelle K., Austin, TX</div><div class="testi-stars">★★★★★</div></div>
+    <div class="testi-card"><div class="quote-mark">"</div><p class="testi-text">Brought a bottle to the office potluck. I now have a corner office and a direct report. Coincidence? Doubtful.</p><div class="testi-by">— Priya N., San Francisco, CA</div><div class="testi-stars">★★★★★</div></div>
+    <div class="testi-card"><div class="quote-mark">"</div><p class="testi-text">Called my mother after the first bite. We spoke for two hours. The sauce healed something. I'm not asking questions.</p><div class="testi-by">— Sam L., Atlanta, GA</div><div class="testi-stars">★★★★★</div></div>
+    <div class="testi-card"><div class="quote-mark">"</div><p class="testi-text">Saw it on the cooking channel. Ordered immediately mid-segment. Regret nothing. Finished the bottle in four days.</p><div class="testi-by">— Mike R., Las Vegas, NV</div><div class="testi-stars">★★★★★</div></div>
+    <div class="testi-card"><div class="quote-mark">"</div><p class="testi-text">As a chef of twenty years, I thought nothing would surprise me. The Herb of Doom edition surprised me. Profoundly.</p><div class="testi-by">— Chef Jean-Marc, Lyon, FR</div><div class="testi-stars">★★★★★</div></div>
+    <!-- duplicate set for seamless loop -->
+    <div class="testi-card"><div class="quote-mark">"</div><p class="testi-text">I put it on everything. My cereal, my car, my mortgage paperwork. Life is genuinely more flavorful now.</p><div class="testi-by">— Dave T., Columbus, OH</div><div class="testi-stars">★★★★★</div></div>
+    <div class="testi-card"><div class="quote-mark">"</div><p class="testi-text">My dog smelled the open bottle and sat down with full eye contact. That's respect. That's Awesome Sauce.</p><div class="testi-by">— Janelle K., Austin, TX</div><div class="testi-stars">★★★★★</div></div>
+    <div class="testi-card"><div class="quote-mark">"</div><p class="testi-text">Brought a bottle to the office potluck. I now have a corner office and a direct report. Coincidence? Doubtful.</p><div class="testi-by">— Priya N., San Francisco, CA</div><div class="testi-stars">★★★★★</div></div>
+    <div class="testi-card"><div class="quote-mark">"</div><p class="testi-text">Called my mother after the first bite. We spoke for two hours. The sauce healed something. I'm not asking questions.</p><div class="testi-by">— Sam L., Atlanta, GA</div><div class="testi-stars">★★★★★</div></div>
+    <div class="testi-card"><div class="quote-mark">"</div><p class="testi-text">Saw it on the cooking channel. Ordered immediately mid-segment. Regret nothing. Finished the bottle in four days.</p><div class="testi-by">— Mike R., Las Vegas, NV</div><div class="testi-stars">★★★★★</div></div>
+    <div class="testi-card"><div class="quote-mark">"</div><p class="testi-text">As a chef of twenty years, I thought nothing would surprise me. The Herb of Doom edition surprised me. Profoundly.</p><div class="testi-by">— Chef Jean-Marc, Lyon, FR</div><div class="testi-stars">★★★★★</div></div>
   </div>
 </section>
 
-<!-- FLAVORS -->
 <section class="flavors" id="flavors">
-  <h2 class="section-title">CHOOSE YOUR DESTINY</h2>
-  <p class="section-sub">Eight flavors. All of them dangerous.</p>
-  <div class="flavor-grid">
-    <div class="flavor-pill fp1"><span>🔥 Inferno Original</span></div>
-    <div class="flavor-pill fp2"><span>🍯 Honey Hellfire</span></div>
-    <div class="flavor-pill fp3"><span>🥭 Mango Mayhem</span></div>
-    <div class="flavor-pill fp4"><span>🍓 Berry Blast-Off</span></div>
-    <div class="flavor-pill fp5"><span>🌿 Herb of Doom</span></div>
-    <div class="flavor-pill fp6"><span>🫐 Blueberry Chaos</span></div>
-    <div class="flavor-pill fp7"><span>🧄 Garlic Apocalypse</span></div>
-    <div class="flavor-pill fp8"><span>💀 The Void</span></div>
+  <div class="flavors-inner">
+    <div class="flavors-left">
+      <div class="section-eyebrow">The Collection</div>
+      <h2 class="section-title" style="margin-bottom:0">Eight flavors.<br><em style="font-style:italic;color:var(--lime);font-family:'Cormorant Garamond',serif;">All of them bold.</em></h2>
+      <div class="flavors-list" id="flavorList">
+        <div class="flavor-row active" data-emoji="🔥" data-name="Inferno Original" data-desc="The one that started it all. A slow, building heat that earns its name. Your reference point for everything that follows." onclick="selectFlavor(this)">
+          <div class="flavor-name"><span>🔥</span> Inferno Original</div>
+          <div class="flavor-heat"><div class="heat-pip on"></div><div class="heat-pip on"></div><div class="heat-pip on"></div><div class="heat-pip on"></div><div class="heat-pip"></div></div>
+        </div>
+        <div class="flavor-row" data-emoji="🍯" data-name="Honey Hellfire" data-desc="Wildflower honey meets volcanic pepper. Sweet on arrival, consequential on departure. Beloved by brunch people." onclick="selectFlavor(this)">
+          <div class="flavor-name"><span>🍯</span> Honey Hellfire</div>
+          <div class="flavor-heat"><div class="heat-pip on"></div><div class="heat-pip on"></div><div class="heat-pip on"></div><div class="heat-pip"></div><div class="heat-pip"></div></div>
+        </div>
+        <div class="flavor-row" data-emoji="🥭" data-name="Mango Mayhem" data-desc="Tropical and treacherous. Mango sweetness carries the heat further than it should go. You won't see it coming." onclick="selectFlavor(this)">
+          <div class="flavor-name"><span>🥭</span> Mango Mayhem</div>
+          <div class="flavor-heat"><div class="heat-pip on"></div><div class="heat-pip on"></div><div class="heat-pip on"></div><div class="heat-pip on"></div><div class="heat-pip on"></div></div>
+        </div>
+        <div class="flavor-row" data-emoji="🌿" data-name="Herb of Doom" data-desc="Fourteen fresh herbs, one unhinged saucier, and a decision to add just a little too much of everything. Devastatingly good." onclick="selectFlavor(this)">
+          <div class="flavor-name"><span>🌿</span> Herb of Doom</div>
+          <div class="flavor-heat"><div class="heat-pip on"></div><div class="heat-pip on"></div><div class="heat-pip"></div><div class="heat-pip"></div><div class="heat-pip"></div></div>
+        </div>
+        <div class="flavor-row" data-emoji="🧄" data-name="Garlic Apocalypse" data-desc="Forty-two cloves. Slow-roasted. Then doubled. The garlic community considers this sacred. We agree." onclick="selectFlavor(this)">
+          <div class="flavor-name"><span>🧄</span> Garlic Apocalypse</div>
+          <div class="flavor-heat"><div class="heat-pip on"></div><div class="heat-pip on"></div><div class="heat-pip on"></div><div class="heat-pip"></div><div class="heat-pip"></div></div>
+        </div>
+        <div class="flavor-row" data-emoji="🫐" data-name="Blueberry Chaos" data-desc="Blueberry and smoke. An improbable romance. A bottle that causes arguments at dinner tables and reconciliations the next morning." onclick="selectFlavor(this)">
+          <div class="flavor-name"><span>🫐</span> Blueberry Chaos</div>
+          <div class="flavor-heat"><div class="heat-pip on"></div><div class="heat-pip on"></div><div class="heat-pip"></div><div class="heat-pip"></div><div class="heat-pip"></div></div>
+        </div>
+        <div class="flavor-row" data-emoji="🍓" data-name="Berry Blast-Off" data-desc="Summer berries with a serrano backbone. Deceptively gentle label. Absolutely does not taste gentle. Loved by everyone who tries it." onclick="selectFlavor(this)">
+          <div class="flavor-name"><span>🍓</span> Berry Blast-Off</div>
+          <div class="flavor-heat"><div class="heat-pip on"></div><div class="heat-pip on"></div><div class="heat-pip on"></div><div class="heat-pip on"></div><div class="heat-pip"></div></div>
+        </div>
+        <div class="flavor-row" data-emoji="💀" data-name="The Void" data-desc="We cannot legally describe this one in advertising. You'll understand when you open it. Sign the waiver first. We're kidding. Mostly." onclick="selectFlavor(this)">
+          <div class="flavor-name"><span>💀</span> The Void</div>
+          <div class="flavor-heat"><div class="heat-pip on"></div><div class="heat-pip on"></div><div class="heat-pip on"></div><div class="heat-pip on"></div><div class="heat-pip on"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="flavors-right">
+      <div class="flavor-showcase">
+        <span class="showcase-emoji" id="showcaseEmoji">🔥</span>
+        <div class="showcase-name" id="showcaseName">Inferno Original</div>
+        <p class="showcase-desc" id="showcaseDesc">The one that started it all. A slow, building heat that earns its name. Your reference point for everything that follows.</p>
+      </div>
+      <a href="#order" class="btn-primary" style="text-align:center;clip-path:none;padding:1em 2em;">Add to Order →</a>
+    </div>
   </div>
 </section>
 
-<!-- CLOSING BLAST -->
-<section class="closing">
-  <h2 class="closing-title">DON'T WAIT.<br>YOUR FOOD IS BORING RIGHT NOW.</h2>
-  <p class="closing-text">
-    Every second you spend without Awesome Sauce is a second your taste buds spend in a beige waiting room, flipping through a 2011 magazine. End the suffering. Order now.
-  </p>
-  <a href="tel:18002937228" class="btn-secondary">CALL 1-800-AWE-SAUCE</a>
+<div class="broadcast" id="broadcast">
+  <div>
+    <div class="bc-tag"><div class="live-dot"></div> On Air Now</div>
+    <h2 class="bc-title">Seen on every screen<br>that <em>matters.</em></h2>
+    <p class="bc-body">
+      Awesome Sauce has been a fixture of broadcast cooking television since Season 1.
+      From morning segments to primetime specials, we show up, we pour freely, and someone always cries happy tears.
+    </p>
+    <a href="tel:18002937228" class="btn-primary" id="order">Call 1-800-AWE-SAUCE</a>
+    <p class="bc-disclaimer">*Results vary. Side effects include improved cooking confidence, unsolicited dinner party invitations, and an unexplained urge to describe flavor profiles to strangers. Awesome Sauce LLC is not responsible for social consequences.</p>
+  </div>
+  <div>
+    <p style="font-size:.68rem;letter-spacing:.3em;color:var(--lime);text-transform:uppercase;margin-bottom:1.5rem;">As Seen On</p>
+    <div class="bc-channels">
+      <div class="channel-badge">CH. 4</div>
+      <div class="channel-badge">CH. 7</div>
+      <div class="channel-badge">CH. 11</div>
+      <div class="channel-badge">THE COOKING NETWORK</div>
+      <div class="channel-badge">MORNING LIVE</div>
+      <div class="channel-badge">LATE TABLE</div>
+      <div class="channel-badge">FOOD HOUR</div>
+      <div class="channel-badge">SAUCE WEEKLY</div>
+    </div>
+  </div>
+</div>
 
-  <p style="margin-top:2rem; font-size:.72rem; color:rgba(255,255,255,.4); letter-spacing:.12em; position:relative; z-index:1;">
-    *Results not typical. Side effects include: euphoria, spontaneous cooking ambition, and an uncontrollable need to tell strangers about the sauce. Awesome Sauce LLC not responsible for unsolicited dinner invitations.
+<section class="closing">
+  <div class="closing-bg-text" aria-hidden="true">AWESOME</div>
+  <h2 class="closing-title">Your food is waiting.<br><em>Don't keep it.</em></h2>
+  <p class="closing-sub">
+    Every meal without Awesome Sauce is a missed opportunity. A quiet, beige, deeply unnecessary missed opportunity.
+    Eight flavors. One phone call. Infinite improvement.
   </p>
+  <a href="tel:18002937228" class="btn-closing">Order: 1-800-AWE-SAUCE</a>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <p>© 2026 Awesome Sauce, LLC &nbsp;|&nbsp; <span>A Broadcast Media Production</span> &nbsp;|&nbsp; All Rights Reserved &nbsp;|&nbsp; 1-800-AWE-SAUCE</p>
+  <div class="footer-brand">Awesome Sauce</div>
+  <div>© 2026 Awesome Sauce, LLC · All rights reserved</div>
+  <div>A Broadcast Media Production</div>
 </footer>
 
 <script>
-  // Flavor pill click burst
-  document.querySelectorAll('.flavor-pill').forEach(pill => {
-    pill.addEventListener('click', () => {
-      const rect = pill.getBoundingClientRect();
-      for (let i = 0; i < 8; i++) {
-        const dot = document.createElement('div');
-        const angle = (i / 8) * Math.PI * 2;
-        const dist  = 50 + Math.random() * 60;
-        dot.style.cssText = `
-          position: fixed;
-          width: 10px; height: 10px;
-          border-radius: 50%;
-          background: ${['#FF1E1E','#FFE600','#FF6B00'][i % 3]};
-          left: ${rect.left + rect.width/2}px;
-          top: ${rect.top + rect.height/2}px;
-          pointer-events: none;
-          z-index: 9997;
-          transition: transform .55s ease-out, opacity .55s ease-out;
-          transform: translate(0,0) scale(1);
-          opacity: 1;
-        `;
-        document.body.appendChild(dot);
-        requestAnimationFrame(() => {
-          dot.style.transform = `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px) scale(0)`;
-          dot.style.opacity = '0';
-        });
-        setTimeout(() => dot.remove(), 600);
-      }
-    });
-  });
-
-  // Glitch flash on scroll
-  let lastScroll = 0;
-  window.addEventListener('scroll', () => {
-    const curr = window.scrollY;
-    if (Math.abs(curr - lastScroll) > 300) {
-      document.body.style.filter = 'hue-rotate(20deg) contrast(1.15)';
-      setTimeout(() => document.body.style.filter = '', 80);
-      lastScroll = curr;
-    }
-  });
+  function selectFlavor(row) {
+    document.querySelectorAll('.flavor-row').forEach(r => r.classList.remove('active'));
+    row.classList.add('active');
+    document.getElementById('showcaseEmoji').textContent = row.dataset.emoji;
+    document.getElementById('showcaseName').textContent  = row.dataset.name;
+    document.getElementById('showcaseDesc').textContent  = row.dataset.desc;
+  }
 </script>
 </body>
 </html>
